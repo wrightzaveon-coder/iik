@@ -1016,22 +1016,23 @@ local Library = { } do
         })
         Items.TopOverlay = Overlay
 
-        -- Feature search box (top of the window, centered).
+        -- Feature search box (top-left of the window, under the title bar and above the left column).
         local WindowWidth = 526
         pcall(function()
             if Items.MainFrame.Instance.Size and Items.MainFrame.Instance.Size.X then
                 WindowWidth = Items.MainFrame.Instance.Size.X.Offset or 526
             end
         end)
-        local SearchWidth = math.clamp((WindowWidth - 110) * 0.38, 100, 220)
-        local SearchPanelWidth = math.max(SearchWidth + 54, 214)
+        local SearchX, SearchY, SearchHeight = 15, 45, 26
+        local SearchWidth = math.clamp((WindowWidth - 30) * 0.5 - 8, 140, WindowWidth - 60)
+        local SearchPanelWidth = math.clamp(SearchWidth + 54, 214, WindowWidth - 30)
 
         local SearchFrame = Library:Create("Frame", {
-            Parent = Items.TopBar.Instance,
+            Parent = Items.MainFrame.Instance,
             Name = "\0",
-            AnchorPoint = Vector2.new(0.5, 0.5),
-            Position = UDim2.new(0.5, 28, 0, 18),
-            Size = UDim2.fromOffset(SearchWidth, 26),
+            AnchorPoint = Vector2.new(0, 0),
+            Position = UDim2.fromOffset(SearchX, SearchY),
+            Size = UDim2.fromOffset(SearchWidth, SearchHeight),
             BackgroundTransparency = 0,
             ZIndex = 6,
             BorderSizePixel = 0,
@@ -1124,8 +1125,8 @@ local Library = { } do
         local SearchResults = Library:Create("Frame", {
             Parent = Items.MainFrame.Instance,
             Name = "\0",
-            AnchorPoint = Vector2.new(0.5, 0),
-            Position = UDim2.new(0.5, 28, 0, 35),
+            AnchorPoint = Vector2.new(0, 0),
+            Position = UDim2.fromOffset(SearchX, SearchY + SearchHeight + 4),
             Size = UDim2.fromOffset(SearchPanelWidth, 0),
             BackgroundTransparency = 0,
             Visible = false,
@@ -1195,7 +1196,7 @@ local Library = { } do
             Parent = Items.MainFrame.Instance,
             Name = "\0",
             AnchorPoint = Vector2.new(1, 0),
-            Position = UDim2.new(1, -15, 0, 53),
+            Position = UDim2.new(1, -15, 0, 78),
             Size = UDim2.new(0, 96, 0, 40),
             ZIndex = 3,
             BorderSizePixel = 0,
@@ -2051,7 +2052,7 @@ local Library = { } do
         Items.SubPagesHolder = Library:Create("Frame", {
             Parent = Items.Content.Instance,
             Name = "\0",
-            Position = UDim2.new(0, 15, 0, 53),
+            Position = UDim2.new(0, 15, 0, 78),
             Size = UDim2.new(0, 0, 0, 40),
             ZIndex = 2,
             BorderSizePixel = 0,
@@ -2082,8 +2083,8 @@ local Library = { } do
             Parent = Items.Content.Instance,
             Name = "\0",
             BackgroundTransparency = 1,
-            Position = UDim2.new(0, 15, 0, 110),
-            Size = UDim2.new(1, -30, 1, -176),
+            Position = UDim2.new(0, 15, 0, 128),
+            Size = UDim2.new(1, -30, 1, -194),
             BorderSizePixel = 0
         })
 
